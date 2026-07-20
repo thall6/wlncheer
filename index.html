@@ -3,66 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome</title>
+    <title>Walled Lake Northern Cheerleading</title>
     <style>
+        :root {
+            --maroon: #800000;
+            --black: #111111;
+            --white: #ffffff;
+            --gray: #f4f4f4;
+        }
+        
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        .container {
-            text-align: center;
-            background: white;
-            padding: 60px 40px;
-            border-radius: 10px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 600px;
-        }
-        
-        h1 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 2.5em;
-        }
-        
-        p {
-            color: #666;
-            font-size: 1.1em;
+            background-color: var(--gray);
+            color: var(--black);
             line-height: 1.6;
-            margin-bottom: 30px;
         }
-        
-        .button {
-            display: inline-block;
-            background: #667eea;
-            color: white;
-            padding: 12px 30px;
-            border-radius: 5px;
+
+        header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://unsplash.com') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #ffcccc;
+        }
+
+        nav {
+            background-color: var(--black);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            padding: 10px 0;
+        }
+
+        nav a {
+            color: var(--white);
             text-decoration: none;
-            font-weight: 500;
-            transition: background 0.3s ease;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: color 0.3s;
         }
-        
-        .button:hover {
-            background: #764ba2;
+
+        nav a:hover {
+            color: var(--maroon);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background-color: var(--white);
+            padding: 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: var(--maroon);
+            border-bottom: 3px solid var(--maroon);
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 1.5rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--gray);
+            padding: 20px;
+            border-left: 5px solid var(--maroon);
+            border-radius: 4px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--black);
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        ul li:last-child {
+            border-bottom: none;
+        }
+
+        .important {
+            font-weight: bold;
+            color: var(--maroon);
+        }
+
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2rem; }
+            nav { flex-direction: column; align-items: center; }
+            nav a { padding: 5px 0; }
         }
     </style>
 </head>
 <body>
+
+    <header>
+        <h1>Walled Lake Northern Cheer</h1>
+        <p>Home of the Knights | Pride, Passion, & Performance</p>
+    </header>
+
+    <nav>
+        <a href="#about">About</a>
+        <a href="#teams">Our Teams</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#tryouts">Tryouts</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
     <div class="container">
-        <h1>🎉 Welcome</h1>
-        <p>Your GitHub Pages site is ready! This is your index page. Edit it to customize your site.</p>
-        <a href="#" class="button">Get Started</a>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Our Program</h2>
+            <p>Welcome to the official page of Walled Lake Northern High School Cheerleading. Located in Commerce Township, Michigan, our program is dedicated to fostering athletic excellence, sportsmanship, and school spirit. We compete in the Lakes Valley Conference (LVC) and showcase our skills in both sideline and MHSAA competitive formats.</p>
+        </section>
+
+        <!-- Teams Section -->
+        <section id="teams">
+            <h2>Our Teams</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Varsity</h3>
+                    <p>Our premier competitive and sideline squad. Focuses on advanced stunting, tumbling, and high-energy game day leadership.</p>
+                </div>
+                <div class="card">
+                    <h3>Junior Varsity</h3>
+                    <p>Designed for skill building, technique refinement, and preparing athletes for the elite varsity level.</p>
+                </div>
+                <div class="card">
+                    <h3>Middle School Feeders</h3>
+                    <p>Developing future Knights by teaching fundamental motion, jump, and stunting techniques early on.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Section -->
+        <section id="schedule">
+            <h2>Upcoming Events & Schedule</h2>
+            <ul>
+                <li><span class="important">Aug 28</span> - Varsity Sideline Football vs. Rival (Home)</li>
+                <li><span class="important">Oct 05</span> - Fall Spirit Invitational Competition</li>
+                <li><span class="important">Jan 14</span> - LVC Competitive Cheer Meet #1</li>
+                <li><span class="important">Feb 21</span> - MHSAA Districts Tournament</li>
+            </ul>
+        </section>
+
+        <!-- Tryouts Section -->
+        <section id="tryouts">
+            <h2>Tryout Information</h2>
+            <p>We welcome athletes of all skill levels to try out for our fall and winter seasons. No prior experience is required, but a strong work ethic is essential.</p>
+            <br>
+            <ul>
+                <li><strong>Requirements:</strong> Updated MHSAA physical form required before taking the mat.</li>
+                <li><strong>Attire:</strong> Plain black t-shirt, athletic shorts, cheer shoes or sneakers, hair tied back.</li>
+                <li><strong>Clinics:</strong> Dates and times for pre-tryout prep clinics will be posted ahead of the season.</li>
+            </ul>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>For inquiries regarding registration, sponsorships, or appearance requests, reach out to the coaching staff:</p>
+            <br>
+            <p><strong>Email:</strong> northerncheer@wlcsd.org</p>
+            <p><strong>Athletic Department:</strong> (248) 956-1600</p>
+            <p><strong>Follow Us:</strong> @WLN_Cheer on Social Media</p>
+        </section>
+
     </div>
+
+    <footer>
+        <p>&copy; 2026 Walled Lake Northern Cheerleading. All Rights Reserved.</p>
+    </footer>
+
 </body>
 </html>
