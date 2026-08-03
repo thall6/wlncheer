@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walled Lake Northern Cheerleading</title>
+    <style>
+        /* --- Core Theme Colors (WLN Maroon and Black Emphasized) --- */
+        :root {
+            --wln-maroon: #5c1421; /* Precise color matched from the logo */
+            --wln-maroon-hover: #420d16;
+            --wln-black: #0d0d0d;
+            --wln-dark-gray: #1a1a1a;
+            --wln-silver: #a6a6a6;
+            --wln-light-bg: #151515; /* Changed layout to dark theme to heavily emphasize Maroon & Black */
+            --wln-card-bg: #1f1f1f;
+            --wln-white: #ffffff;
+        }
+
+        /* --- Global Reset & Typography --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--wln-light-bg);
+            color: var(--wln-white);
+            line-height: 1.6;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--wln-black);
+            border-bottom: 4px solid var(--wln-maroon);
+            padding: 15px 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-identity {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Embedded base64 logo source for instant local rendering */
+        .logo {
+            height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .brand-text h1 {
+            color: var(--wln-white);
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            color: var(--wln-maroon);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--wln-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        nav a:hover {
+            color: var(--wln-maroon);
+        }
+
+        /* --- Hero Banner Section --- */
+        .hero {
+            background: linear-gradient(135deg, rgba(13, 13, 13, 0.95) 40%, rgba(92, 20, 33, 0.85) 100%);
+            border-bottom: 2px solid var(--wln-maroon);
+            color: var(--wln-white);
+            text-align: center;
+            padding: 120px 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--wln-white);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 35px;
+            color: var(--wln-silver);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--wln-maroon);
+            color: var(--wln-white);
+            padding: 14px 35px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--wln-maroon);
+            color: var(--wln-white);
+            box-shadow: 0 0 15px rgba(92, 20, 33, 0.4);
+        }
+
+        /* --- Layout Container --- */
+        .main-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 15px; text-align: center; }
+            .hero h2 { font-size: 2.2rem; }
+            .squad-grid { grid-template-columns: 1fr !map; }
+        }
+
+        /* --- Content Blocks & Sections --- */
+        section {
+            background-color: var(--wln-card-bg);
+            padding: 35px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            border-top: 4px solid var(--wln-maroon);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        h3 {
+            color: var(--wln-white);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--wln-dark-gray);
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        section p {
+            color: var(--wln-silver);
+            font-size: 1.05rem;
+        }
+
+        /* --- Squad Cards Component --- */
+        .squad-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .squad-card {
+            background-color: var(--wln-black);
+            padding: 25px;
+            border-radius: 4px;
+            text-align: center;
+            border: 1px solid var(--wln-dark-gray);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .squad-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--wln-maroon);
+        }
+
+        .squad-card h4 {
+            color: var(--wln-maroon);
+            margin-bottom: 12px;
+            font-size: 1.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .squad-card p {
+            font-size: 0.95rem;
+            color: var(--wln-silver);
+        }
+
+        /* --- Schedule Table Component --- */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--wln-dark-gray);
+        }
+
+        th {
+            background-color: var(--wln-black);
+            color: var(--wln-maroon);
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        td {
+            color: var(--wln-silver);
+        }
+
+        tr:hover td {
+            background-color: var(--wln-black);
+            color: var(--wln-white);
+        }
+
+        /* --- Registration Form Elements --- */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--wln-white);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--wln-black);
+            border: 1px solid var(--wln-dark-gray);
+            border-radius: 4px;
+            font-size: 1rem;
+            color: var(--wln-white);
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--wln-maroon);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            background-color: var(--wln-maroon);
+            color: var(--wln-white);
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s;
+            letter-spacing: 1px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--wln-maroon-hover);
+        }
+
+        /* --- Footer Component --- */
+        footer {
+            background-color: var(--wln-black);
+            color: var(--wln-white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--wln-maroon);
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            color: var(--wln-silver);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            
+                <!-- Relative local image mapping using the provided logo filename -->
+                <img src="image_KIBle_.png" alt="Walled Lake Northern Knights Logo" class="logo">
+                <div class="brand-text">
+                    <h1>WALLED LAKE NORTHERN</h1>
+                    <p>Cheerleading Program</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#squads">Squads</a></li>
+                    <li><a href="#schedule">Schedule</a></li>
+                    <li><a href="#register">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner Area -->
+    <div class="hero">
+        <div class="hero-content">
+            <h2>Home of the Knights</h2>
+            <p>Building elite athletes through discipline, high-impact stunt choreography, and exceptional team synergy.</p>
+            <a href="#register" class="btn">Join the Program</a>
+        </div>
+    </div>
+
