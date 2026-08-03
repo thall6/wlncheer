@@ -29,27 +29,36 @@
             background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://unsplash.com') no-repeat center center/cover;
             color: var(--white);
             text-align: center;
-            padding: 60px 20px;
+            padding: 40px 20px;
+        }
+
+        /* Header layout to place logo left of title on wider screens */
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         /* Logo styles */
         .logo {
-            max-width: 150px;
+            max-width: 120px;
             height: auto;
             display: block;
-            margin: 0 auto 10px;
         }
 
         header h1 {
-            font-size: 2.5rem;
+            font-size: 2.25rem;
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 10px;
+            margin: 0;
         }
 
         header p {
-            font-size: 1.2rem;
+            font-size: 1.05rem;
             color: #ffcccc;
+            margin-top: 8px;
         }
 
         nav {
@@ -144,8 +153,13 @@
             font-size: 0.9rem;
         }
 
+        @media (max-width: 800px) {
+            header h1 { font-size: 1.9rem; }
+            .header-inner { justify-content: center; }
+        }
+
         @media (max-width: 600px) {
-            header h1 { font-size: 2rem; }
+            header { padding: 30px 12px; }
             nav { flex-direction: column; align-items: center; }
             nav a { padding: 5px 0; }
         }
@@ -154,10 +168,16 @@
 <body>
 
     <header>
-        <!-- Logo image added from repository root -->
-        <img src="/Walled-Lake-Northern-Logo.png" alt="Walled Lake Northern Logo" class="logo">
-        <h1>Walled Lake Northern Cheer</h1>
-        <p>Home of the Knights | Pride, Passion, & Performance</p>
+        <div class="header-inner">
+            <!-- Logo linked to homepage for easy navigation; aria-label added for accessibility -->
+            <a href="/" aria-label="Walled Lake Northern homepage">
+                <img src="/Walled-Lake-Northern-Logo.png" alt="Walled Lake Northern logo" class="logo">
+            </a>
+            <div>
+                <h1>Walled Lake Northern Cheer</h1>
+                <p>Home of the Knights | Pride, Passion, &amp; Performance</p>
+            </div>
+        </div>
     </header>
 
     <nav>
